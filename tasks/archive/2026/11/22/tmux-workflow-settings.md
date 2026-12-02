@@ -1,19 +1,20 @@
 # Add Emacs- and container-friendly settings to `.tmux.conf`
 
-**Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>). **Done:** 2026-11-22.
+**Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>). **Done:**
+2026-11-22.
 
-Eleven settings were added to `.tmux.conf` (github.com/billsix/dotfiles), the file mounted into the project
-containers as `~/.tmux.conf`.
+Eleven settings were added to `.tmux.conf` (github.com/billsix/dotfiles), the file
+mounted into the project containers as `~/.tmux.conf`.
 
-- **Order.** Item 11 went in first and was committed on its own, at the maintainer's request; items 1–10
-  followed.
+- **Order.** Item 11 went in first and was committed on its own, at the maintainer's
+  request; items 1–10 followed.
 - **Two fixes** to things the config meant to do but didn't:
   - the pane-border label was never shown;
   - Emacs could not be sent `C-t`.
-- **The rest** suit `emacs -nw` inside tmux, tmux inside containers, and the Alacritty and iTerm2
-  terminals.
-- **Defaults** quoted below were read from tmux 3.8, which is in the sandbox. Older tmux on other machines
-  may differ; see items 3 and 4.
+- **The rest** suit `emacs -nw` inside tmux, tmux inside containers, and the Alacritty
+  and iTerm2 terminals.
+- **Defaults** quoted below were read from tmux 3.8, which is in the sandbox. Older tmux
+  on other machines may differ; see items 3 and 4.
 
 ## What was added
 
@@ -23,10 +24,12 @@ containers as `~/.tmux.conf`.
 bind C-t send-prefix
 ```
 
-- With the prefix on `C-t`, Emacs never receives `C-t` (transpose-chars): tmux takes it first.
-- This binding makes `C-t C-t` send one `C-t` to the program in the pane. When that program is a tmux
-  inside a container (under a tmux on the host with the same prefix), `C-t C-t` is how you reach the inner
-  one. For example, `C-t C-t c` opens a window in the inner tmux.
+- With the prefix on `C-t`, Emacs never receives `C-t` (transpose-chars): tmux takes it
+  first.
+- This binding makes `C-t C-t` send one `C-t` to the program in the pane. When that
+  program is a tmux inside a container (under a tmux on the host with the same prefix),
+  `C-t C-t` is how you reach the inner one. For example, `C-t C-t c` opens a window in
+  the inner tmux.
 
 ### 2. Show the pane-border labels
 
@@ -34,17 +37,20 @@ bind C-t send-prefix
 set -g pane-border-status top
 ```
 
-- The config already sets `pane-border-format "#P: #{pane_current_command}"`. tmux draws that format only
-  when `pane-border-status` is `top` or `bottom`, and it defaults to `off`, so today the label never
-  appears.
-- With this, every pane has a title line naming its number and its running command, e.g. `2: emacs`.
+- The config already sets `pane-border-format "#P: #{pane_current_command}"`. tmux draws
+  that format only when `pane-border-status` is `top` or `bottom`, and it defaults to
+  `off`, so today the label never appears.
+- With this, every pane has a title line naming its number and its running command, e.g.
+  `2: emacs`.
 - The line takes one row per pane. A window with a single pane shows it too.
-- **Decision:** the label keeps the command name `#{pane_current_command}`, not the program's title.
-- **Alternative, not chosen:** `pane-border-format "#P: #{pane_title}"` would show each pane's own title
-  (e.g. emerge's progress) along the top of that pane. With several panes, each shows its own, whereas the
-  status bar (item 11) shows only the active pane's. Not chosen because shells, Emacs and ssh also set
-  titles, often long ones, so every border would carry noise. The command name is short and always
-  meaningful. Switch to it if you often watch titles in inactive panes, or combine both:
+- **Decision:** the label keeps the command name `#{pane_current_command}`, not the
+  program's title.
+- **Alternative, not chosen:** `pane-border-format "#P: #{pane_title}"` would show each
+  pane's own title (e.g. emerge's progress) along the top of that pane. With several
+  panes, each shows its own, whereas the status bar (item 11) shows only the active
+  pane's. Not chosen because shells, Emacs and ssh also set titles, often long ones, so
+  every border would carry noise. The command name is short and always meaningful.
+  Switch to it if you often watch titles in inactive panes, or combine both:
   `"#P: #{pane_current_command} #{pane_title}"`.
 
 ### 3. Pin a short escape-time so Meta keys are not delayed in Emacs
@@ -53,11 +59,13 @@ set -g pane-border-status top
 set -sg escape-time 10
 ```
 
-- When tmux receives Esc, it waits `escape-time` milliseconds to see whether it starts a longer sequence.
-  Terminals send Meta (Alt) as Esc followed by the key, so a long wait makes `M-x`, `M-f` and friends in
-  `emacs -nw` feel sticky, and can split them into a bare Esc and a letter.
-- tmux 3.8 already defaults to 10 ms. Older releases defaulted to 500 ms, so setting it explicitly keeps
-  every machine the same, including a Mac or Gentoo box running an older tmux.
+- When tmux receives Esc, it waits `escape-time` milliseconds to see whether it starts a
+  longer sequence. Terminals send Meta (Alt) as Esc followed by the key, so a long wait
+  makes `M-x`, `M-f` and friends in `emacs -nw` feel sticky, and can split them into a
+  bare Esc and a letter.
+- tmux 3.8 already defaults to 10 ms. Older releases defaulted to 500 ms, so setting it
+  explicitly keeps every machine the same, including a Mac or Gentoo box running an
+  older tmux.
 
 ### 4. The right terminal type and 24-bit colour
 
@@ -67,17 +75,19 @@ set -as terminal-features ",alacritty*:RGB,xterm-256color:RGB"
 ```
 
 - **`default-terminal`** sets `TERM` inside tmux.
-  - `tmux-256color` describes tmux itself: italics, the "standout" and dim attributes, and some key
-    sequences. `xterm-256color` describes a different terminal, so programs sometimes draw italics as
-    reverse video or misread keys. tmux 3.8's own default is `tmux-256color`; the current line overrides
-    it.
-  - **Gotcha:** the machine needs a `tmux-256color` terminfo entry, which the sandbox has. macOS's system
-    ncurses is old and may not include it. If `infocmp tmux-256color` fails there, install the entry
-    (Homebrew's `ncurses`, or `tic` from the ncurses source) or keep `xterm-256color` on that machine.
-- **`terminal-features ... RGB`** tells tmux that the outer terminal (Alacritty, or iTerm2, which reports
-  `xterm-256color`) supports 24-bit colour, so tmux passes it through.
-  - Without it, tmux maps every colour to the nearest of 256, and Emacs themes such as `material` look
-    washed out or banded.
+  - `tmux-256color` describes tmux itself: italics, the "standout" and dim attributes,
+    and some key sequences. `xterm-256color` describes a different terminal, so programs
+    sometimes draw italics as reverse video or misread keys. tmux 3.8's own default is
+    `tmux-256color`; the current line overrides it.
+  - **Gotcha:** the machine needs a `tmux-256color` terminfo entry, which the sandbox
+    has. macOS's system ncurses is old and may not include it. If
+    `infocmp tmux-256color` fails there, install the entry (Homebrew's `ncurses`, or
+    `tic` from the ncurses source) or keep `xterm-256color` on that machine.
+- **`terminal-features ... RGB`** tells tmux that the outer terminal (Alacritty, or
+  iTerm2, which reports `xterm-256color`) supports 24-bit colour, so tmux passes it
+  through.
+  - Without it, tmux maps every colour to the nearest of 256, and Emacs themes such as
+    `material` look washed out or banded.
   - In Emacs, `M-x list-colors-display` shows the full range when it works.
 
 ### 5. Much more scrollback
@@ -86,8 +96,9 @@ set -as terminal-features ",alacritty*:RGB,xterm-256color:RGB"
 set -g history-limit 50000
 ```
 
-- Each pane keeps this many lines of scrollback for copy mode and mouse-wheel scrolling. tmux's default
-  is 2000 and the config has 4000, which is roughly one podman build or one `make test` run.
+- Each pane keeps this many lines of scrollback for copy mode and mouse-wheel scrolling.
+  tmux's default is 2000 and the config has 4000, which is roughly one podman build or
+  one `make test` run.
 - 50,000 lines costs a few megabytes per pane at most, and only for panes that fill it.
 - It applies to panes created after the setting is loaded.
 
@@ -97,14 +108,16 @@ set -g history-limit 50000
 set -g set-clipboard on
 ```
 
-- tmux can set the terminal's clipboard with the OSC 52 escape sequence. That works over ssh and inside
-  containers, where there is no X or Wayland clipboard to talk to.
-- tmux 3.8's default, `external`, already sends a **copy-mode** selection to the terminal clipboard.
-- `on` adds one thing: **programs running inside tmux** can set it too. Examples are Emacs with an OSC 52
-  package (`clipetty`), a shell `printf '\e]52;c;…\a'`, or a remote tool. tmux both stores the text as a
-  buffer and forwards it to the terminal.
-- **Gotcha:** the terminal must allow OSC 52. Alacritty allows copying by default. In iTerm2, enable
-  Settings → General → Selection → "Applications in terminal may access clipboard".
+- tmux can set the terminal's clipboard with the OSC 52 escape sequence. That works over
+  ssh and inside containers, where there is no X or Wayland clipboard to talk to.
+- tmux 3.8's default, `external`, already sends a **copy-mode** selection to the
+  terminal clipboard.
+- `on` adds one thing: **programs running inside tmux** can set it too. Examples are
+  Emacs with an OSC 52 package (`clipetty`), a shell `printf '\e]52;c;…\a'`, or a remote
+  tool. tmux both stores the text as a buffer and forwards it to the terminal.
+- **Gotcha:** the terminal must allow OSC 52. Alacritty allows copying by default. In
+  iTerm2, enable Settings → General → Selection → "Applications in terminal may access
+  clipboard".
 - **Security:** any program in a pane can then overwrite the clipboard (not read it).
 
 ### 7. New panes and windows open in the current directory
@@ -116,9 +129,9 @@ bind c   new-window      -c "#{pane_current_path}"
 ```
 
 - By default a new pane or window starts in the directory the session was created in.
-- These rebind the standard split keys (`"` stacks panes vertically, `%` side by side) and new-window to
-  start in the directory of the pane you are in. Splitting while in `hanoi/python/src/hanoigame` gives a
-  shell already there.
+- These rebind the standard split keys (`"` stacks panes vertically, `%` side by side)
+  and new-window to start in the directory of the pane you are in. Splitting while in
+  `hanoi/python/src/hanoigame` gives a shell already there.
 - The keys stay the same; only the starting directory changes.
 
 ### 8. Reload the config with one key
@@ -127,12 +140,12 @@ bind c   new-window      -c "#{pane_current_path}"
 bind r source-file ~/.tmux.conf \; display-message "~/.tmux.conf reloaded"
 ```
 
-- `C-t r` re-reads the config in the running server and confirms in the status line, so a change can be
-  tried without killing every session.
-- Most settings take effect at once. A few apply only to new panes or windows: `history-limit`, and a
-  `default-terminal` change.
-- Removing a line does not undo its effect until the server restarts, because sourcing only applies what
-  the file says.
+- `C-t r` re-reads the config in the running server and confirms in the status line, so
+  a change can be tried without killing every session.
+- Most settings take effect at once. A few apply only to new panes or windows:
+  `history-limit`, and a `default-terminal` change.
+- Removing a line does not undo its effect until the server restarts, because sourcing
+  only applies what the file says.
 
 ### 9. Pass focus events to Emacs
 
@@ -140,11 +153,12 @@ bind r source-file ~/.tmux.conf \; display-message "~/.tmux.conf reloaded"
 set -g focus-events on
 ```
 
-- tmux tells the program in a pane when the pane gains or loses focus, with the escape sequences terminals
-  use for window focus. The default is `off`.
-- Emacs (29 and later, in a terminal) runs its focus hooks. Those check visited files for changes made
-  outside Emacs, such as a `git checkout`, a build, or an agent editing files, and reload or warn on
-  return. Packages that save on focus loss or dim unfocused windows also use them.
+- tmux tells the program in a pane when the pane gains or loses focus, with the escape
+  sequences terminals use for window focus. The default is `off`.
+- Emacs (29 and later, in a terminal) runs its focus hooks. Those check visited files
+  for changes made outside Emacs, such as a `git checkout`, a build, or an agent editing
+  files, and reload or warn on return. Packages that save on focus loss or dim unfocused
+  windows also use them.
 
 ### 10. The terminal window title shows where you are
 
@@ -153,11 +167,11 @@ set -g set-titles on
 set -g set-titles-string "#{user}@#H: #{pane_current_command}"
 ```
 
-- tmux sets the outer terminal's window title, as seen in the Alacritty title bar, iTerm2's tab and window
-  title, and the desktop window switcher. It shows the user@host from the status bar plus the running
-  command, e.g. `root@3f2a9c1e: emacs`.
-- In a container the host is the container ID, so you can tell from the switcher which window is in which
-  container and what it is running.
+- tmux sets the outer terminal's window title, as seen in the Alacritty title bar,
+  iTerm2's tab and window title, and the desktop window switcher. It shows the user@host
+  from the status bar plus the running command, e.g. `root@3f2a9c1e: emacs`.
+- In a container the host is the container ID, so you can tell from the switcher which
+  window is in which container and what it is running.
 - The default is `off`, which leaves whatever title the terminal or shell set.
 
 ### 11. Show the full pane title in the status bar (done first)
@@ -168,72 +182,98 @@ set -g status-right-length 200
 set -g status-left-length 40
 ```
 
-- **The problem.** Programs set the terminal title with an escape sequence, and tmux stores it as the pane
-  title (`#{pane_title}`). Gentoo's `emerge` does this through Portage's `xterm-titles` feature, on by
-  default, with titles like `emerge: (2 of 15) dev-libs/foo-1.2 Compile`. The config never sets
-  `status-right`, so tmux's default is used. On tmux 3.8 that default is
+- **The problem.** Programs set the terminal title with an escape sequence, and tmux
+  stores it as the pane title (`#{pane_title}`). Gentoo's `emerge` does this through
+  Portage's `xterm-titles` feature, on by default, with titles like
+  `emerge: (2 of 15) dev-libs/foo-1.2 Compile`. The config never sets `status-right`, so
+  tmux's default is used. On tmux 3.8 that default is
   `"#{=21:pane_title}" %H:%M %d-%b-%y`, with `status-right-length 40`:
+
   - the title is cut to 21 characters, which is why only "emerge (2 of " shows;
   - the whole right side is capped at 40 characters.
 
-  The bar has plenty of free space, because the window list is only numbers, but none of it is used.
-- **`status-right`** shows the active pane's running command, then the whole title, then the time and
-  date.
-  - The command name (`#{pane_current_command}`) is read from the process, so it is always there.
-  - The title is there only when a program sets one. After item 11 first went in with the title alone,
-    `glxgears` showed nothing about itself: it opens an X window and never sends a title. The command name
-    was added for that case (William Emerison Six <billsix@gmail.com>, 2026-11-22).
-  - During an emerge, "emerge" appears twice (`emerge: emerge: (2 of 15) …`), the cost of always showing
-    the command. The default's quotes and its
-  `window_bigger` offset prefix are dropped. The prefix only shows when the window is larger than the
-  client, which a single-client setup never has.
+  The bar has plenty of free space, because the window list is only numbers, but none of
+  it is used.
+
+- **`status-right`** shows the active pane's running command, then the whole title, then
+  the time and date.
+
+  - The command name (`#{pane_current_command}`) is read from the process, so it is
+    always there.
+  - The title is there only when a program sets one. After item 11 first went in with
+    the title alone, `glxgears` showed nothing about itself: it opens an X window and
+    never sends a title. The command name was added for that case (William Emerison Six
+    <billsix@gmail.com>, 2026-11-22).
+  - During an emerge, "emerge" appears twice (`emerge: emerge: (2 of 15) …`), the cost
+    of always showing the command. The default's quotes and its `window_bigger` offset
+    prefix are dropped. The prefix only shows when the window is larger than the client,
+    which a single-client setup never has.
+
 - **`status-right-length 200`** raises the cap, so the title can use the free width.
+
   - tmux still shortens the right side if the bar runs out of room.
   - The status bar shows the **active** pane's title only.
   - Programs that don't set a title show the default, which is the hostname.
-- **`status-left-length 40`.** The left side has the same problem: `status-left-length` defaults to 10, so
-  `{user@host}` is cut whenever it is longer than 10 characters. `{bill@gentoo}` is 13, and a container's
-  hostname is its 12-character ID. 40 fits both.
+
+- **`status-left-length 40`.** The left side has the same problem: `status-left-length`
+  defaults to 10, so `{user@host}` is cut whenever it is longer than 10 characters.
+  `{bill@gentoo}` is 13, and a container's hostname is its 12-character ID. 40 fits
+  both.
+
 - **Alternatives considered:**
-  - **Dropping the date:** `status-right "#{pane_title}  %H:%M"` leaves about 10 more columns for the
-    title. The date was kept, as the default has it.
-  - **A truncation limit instead of no limit:** e.g. `#{=80:pane_title}`, to keep a runaway title from
-    pushing the clock off. Not chosen: `status-right-length` already bounds the right side, and tmux
-    trims it to fit.
+
+  - **Dropping the date:** `status-right "#{pane_title}  %H:%M"` leaves about 10 more
+    columns for the title. The date was kept, as the default has it.
+  - **A truncation limit instead of no limit:** e.g. `#{=80:pane_title}`, to keep a
+    runaway title from pushing the clock off. Not chosen: `status-right-length` already
+    bounds the right side, and tmux trims it to fit.
   - **The pane border instead of the status bar:** see item 2's alternative.
+
 - **Done 2026-11-22.**
+
   - The three lines are in `.tmux.conf` after `status-left`.
-  - On a scratch tmux 3.8 server (`-L check`): the file loaded with no errors, and the three options read
-    back as set.
+  - On a scratch tmux 3.8 server (`-L check`): the file loaded with no errors, and the
+    three options read back as set.
   - With the command name added, `#{T:status-right}` expanded to:
     - `zsh: 74345296a9e1  …` at an idle prompt (the title defaults to the hostname);
     - `sleep: 74345296a9e1  …` while a program that sets no title ran;
-    - `sleep: emerge: (2 of 15) dev-libs/foo-1.2 Compile  …` after that pane set an emerge-style title.
+    - `sleep: emerge: (2 of 15) dev-libs/foo-1.2 Compile  …` after that pane set an
+      emerge-style title.
   - A real `emerge` on a display is still for the maintainer to watch.
 
 ## Verification
 
-On tmux 3.8 in the sandbox, using scratch servers (`-L check`) so no running tmux was touched:
+On tmux 3.8 in the sandbox, using scratch servers (`-L check`) so no running tmux was
+touched:
 
 - **Item 11** is recorded under its own heading above.
+
 - **Items 1–10.** `.tmux.conf` loaded with no errors, and `show` read back:
-  - `pane-border-status top`, `history-limit 50000`, `focus-events on`, `set-titles on` with its format,
-    `set-clipboard on`, `escape-time 10`;
-  - `default-terminal tmux-256color`, and the `alacritty*:RGB` and `xterm-256color:RGB` terminal features.
+
+  - `pane-border-status top`, `history-limit 50000`, `focus-events on`, `set-titles on`
+    with its format, `set-clipboard on`, `escape-time 10`;
+  - `default-terminal tmux-256color`, and the `alacritty*:RGB` and `xterm-256color:RGB`
+    terminal features.
 
   The pane border expanded to `1: zsh`.
+
 - **The bindings** (`C-t` send-prefix, `"`, `%`, `c`, `r`) are in `list-keys -T prefix`.
-- **Driving the bindings needs a real client**, because `send-keys` types into a pane and skips the
-  bindings. A first attempt that way showed nothing. The checks were repeated with a client attached
-  inside a second tmux (`-L driver`), sending the keys to that client:
-  - `C-t %` and `C-t c` opened a pane and a window in the current pane's directory, not `/tmp`, where the
-    session started.
-  - With an inner tmux (same config) running in a pane, `C-t C-t c` added a window to the inner server
-    (inner 2, outer unchanged at 2).
+
+- **Driving the bindings needs a real client**, because `send-keys` types into a pane
+  and skips the bindings. A first attempt that way showed nothing. The checks were
+  repeated with a client attached inside a second tmux (`-L driver`), sending the keys
+  to that client:
+
+  - `C-t %` and `C-t c` opened a pane and a window in the current pane's directory, not
+    `/tmp`, where the session started.
+  - With an inner tmux (same config) running in a pane, `C-t C-t c` added a window to
+    the inner server (inner 2, outer unchanged at 2).
+
 - **Left for the maintainer on a real terminal:**
+
   - true colour in Emacs (`M-x list-colors-display`, item 4);
   - `infocmp tmux-256color` on macOS (item 4);
-  - OSC 52 copies reaching the desktop clipboard, which in iTerm2 needs "Applications in terminal may
-    access clipboard" (item 6);
+  - OSC 52 copies reaching the desktop clipboard, which in iTerm2 needs "Applications in
+    terminal may access clipboard" (item 6);
   - the window title (item 10);
   - a real `emerge` progress line (item 11).
