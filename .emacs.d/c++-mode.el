@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; https://emacs-lsp.github.io/lsp-mode/tutorials/CPP-guide/
 
 
