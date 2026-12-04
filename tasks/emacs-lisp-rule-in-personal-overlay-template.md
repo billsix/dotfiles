@@ -1,22 +1,22 @@
 # State the `lexical-binding` rule in the personal overlay template's Emacs bullet
 
-**Status:** in progress
-
-**Priority:** 3
-
-**Difficulty:** 1
-
 **Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>: "if there's a
 reference doc for emacs lisp in runClaudeInContainer and runCrushInContainer or dotfiles
 personal .ai file, update it, if it doesn't exist, create it, and make sure to specify
 that each emacs file should have whatever it is that we are doing here").
 
-## BLUF
+**Done:** 2026-12-04, on branch `emacs-lexical-binding-cookies`.
 
-The personal overlay template (`.ai-coding-conventions.personal.template.md`) is what a
-session reads before creating or conforming a project's `.emacs.d`. Its Emacs bullet
-lists the helm and LSP rules but not the new line-1 `lexical-binding` cookie. Add one
-sentence pointing at github.com/billsix/runClaudeInContainer
-`tasks/reference/emacs-lisp-coding-standard.md`. Done means the bullet states the rule.
-The always-loaded overlay (`.ai-coding-conventions.personal.md`) needs no change: the
-shared `CLAUDE.md` already lists the new standard.
+No Emacs Lisp reference doc existed in dotfiles, runClaudeInContainer or
+runCrushInContainer. The standard was written once, as
+github.com/billsix/runClaudeInContainer `tasks/reference/emacs-lisp-coding-standard.md`
+(task: `tasks/archive/2026/12/04/emacs-lisp-reference-doc.md` there), and mirrored into
+runCrushInContainer. In dotfiles, the Emacs bullet of
+`.ai-coding-conventions.personal.template.md` (the half of the overlay a session reads
+before creating or conforming a project's `.emacs.d`) gained one sentence: line 1 of
+every `.emacs.d/*.el` outside `elpa/` is `;; -*- lexical-binding: t; -*-`. The sentence
+names the check script and the standard.
+
+The always-loaded `.ai-coding-conventions.personal.md` was left unchanged. It holds only
+maintainer-specific facts, and the shared `CLAUDE.md` in runClaudeInContainer already
+lists the new standard in its coding-standards section and read-on-demand list.
