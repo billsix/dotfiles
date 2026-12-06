@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 
 ;;; because I can't remember to use camelcase in python
 (defun toggle-camelcase-underscores ()
