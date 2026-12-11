@@ -1,32 +1,24 @@
 # Personal overlay: which of my Python projects carry the shadowing rule
 
-**Status:** proposed — question answered; waits on the runClaude task
+**Created and completed:** 2026-12-11 (William Emerison Six <billsix@gmail.com>).
+**Canonical:** github.com/billsix/runClaudeInContainer
+`tasks/archive/2026/12/11/python-error-on-shadowed-names.md` (the rule and the project
+sweep).
 
-**Priority:** 6
+## What this did
 
-**Difficulty:** 1
+Added "My Python: shadowing a builtin is an error" to
+`.ai-coding-conventions.personal.md`: every Python project of the maintainer's turns on
+ruff's `A001`, `A002`, `A005`, `PLR1704`, `PLW2901` and `F402`, a new project starts
+with them, and the three upstream projects the overlay already names (McNopperOpenGL,
+openglredbook4.5, sb7code) do not get them. The rule itself is in the shared Python
+standard.
 
-**Created:** 2026-12-11 (William Emerison Six <billsix@gmail.com>). **Canonical:**
-github.com/billsix/runClaudeInContainer `tasks/python-error-on-shadowed-names.md` (the
-rule, what ruff can check, and the project sweep); **sibling:**
-github.com/billsix/runCrushInContainer `tasks/python-error-on-shadowed-names.md`.
+## Decision
 
-## BLUF
+William Emerison Six <billsix@gmail.com>, 2026-12-11: yes to the line, so a project
+created later starts with the rule.
 
-The shadowing rule itself is shared and goes in the shared Python standard. What is
-personal is which projects it applies to. Add one line to
-`.ai-coding-conventions.personal.md` stating that every Python project of the
-maintainer's turns the rule on, and that the upstream projects the overlay already lists
-(McNopperOpenGL, openglredbook4.5, sb7code) do not, so a session in a new project
-enables it without asking. Done = that line is in the overlay, worded to match the rule
-the runClaude task lands.
+## Verification
 
-## Plan
-
-1. After the runClaude task lands, add the line under "Whose code it is, for
-   formatting", which already names the upstream projects.
-2. mdformat the file; stage.
-
-## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-11)
-
-1. **Yes, add the line**, so a Python project created later starts with the rule.
+mdformat left both files unchanged on a second run.
