@@ -1,6 +1,6 @@
 # Personal overlay: which of my Python projects carry the shadowing rule
 
-**Status:** proposed — waits on the runClaude task's answers
+**Status:** proposed — question answered; waits on the runClaude task
 
 **Priority:** 6
 
@@ -27,8 +27,6 @@ the runClaude task lands.
    formatting", which already names the upstream projects.
 2. mdformat the file; stage.
 
-## Open questions
+## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-11)
 
-1. Is a line in the overlay wanted at all, or is the runClaude sweep enough? Recommend
-   the line: without it, a project created later starts without the rule and nothing
-   says to add it.
+1. **Yes, add the line**, so a Python project created later starts with the rule.
