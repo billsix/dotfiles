@@ -26,8 +26,8 @@ excludes=()
 if [ -f .mdformat-exclude ]; then
     while IFS= read -r pattern; do
         case $pattern in
-            '' | '#'*) ;;
-            *) excludes+=(":(exclude,glob)$pattern") ;;
+        '' | '#'*) ;;
+        *) excludes+=(":(exclude,glob)$pattern") ;;
         esac
     done <.mdformat-exclude
 fi
