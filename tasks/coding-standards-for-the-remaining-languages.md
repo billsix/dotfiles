@@ -1,19 +1,10 @@
 # Write a coding standard for each language that has none (mirror)
 
 **Mirror of:** github.com/billsix/runClaudeInContainer
-`tasks/coding-standards-for-the-remaining-languages.md`; this repository holds the
-personal overlay and template, which change if they name the guides.
+`tasks/archive/2026/12/16/coding-standards-for-the-remaining-languages.md`.
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 4
-
-**Difficulty:** 6
-
-**Created:** 2026-12-16 (William Emerison Six <billsix@gmail.com>)
-
-## BLUF
-
-The canonical task writes 13 new language guides from the house rules and the
-billsEmacsConfigs examples. Here, done means this repository carries what the canonical
-task decides for it; the plan, questions and decisions are all in the canonical task.
+**Done:** 2026-12-16. No change was needed here: the thirteen guides are shared
+conventions and live in runClaudeInContainer (with runCrushInContainer's copies), and
+writing them turned up no rule that is personal rather than shared, so the overlay
+`.ai-coding-conventions.personal.md` and the template stay as they were (decision 7 of
+the canonical task).
