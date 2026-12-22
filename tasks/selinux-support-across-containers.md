@@ -1,0 +1,44 @@
+# Personal template: state the SELinux rule for each kind of container mount
+
+**Status:** proposed — needs go-ahead
+
+**Priority:** 4
+
+**Difficulty:** 2
+
+**Created:** 2026-12-22 (William Emerison Six <billsix@gmail.com>)
+
+**Depends on:** github.com/billsix/runClaudeInContainer
+`tasks/selinux-support-across-containers.md` (it settles the rules; do not start
+before).
+
+## BLUF
+
+Bring the SELinux statements in `.ai-coding-conventions.personal.template.md` in line
+with the rules that task settles. Done means the template states one rule per kind of
+mount, points to the reference doc for the reasons, and its conformance checklist asks
+about it.
+
+## Context
+
+The template speaks about SELinux in several places, which must end up agreeing:
+
+- **"Dockerfile contract":** no `z`/`Z`/`relabel` option on a `RUN --mount`, because
+  Docker rejects it and a plain mount passed on an enforcing host. The maintainer
+  reports a case where `z` was needed; the runClaudeInContainer task reproduces it
+  first.
+- **The Makefile mounts:** "Every bind mount uses `:Z`".
+- **"Gate targets that mount the repo must carry its SELinux treatment":** where
+  `--security-opt label=disable` goes.
+- **The conformance checklist** near the end repeats the first two.
+
+## Plan
+
+- [ ] Update those passages; keep the reasons in the reference doc, not here.
+- [ ] Check whether `.ai-coding-conventions.personal.md` needs a line (probably not: it
+  is loaded every session, and the template is where the mounts are specified).
+- [ ] `tools/format-markdown.sh`.
+
+## Open questions
+
+None.
