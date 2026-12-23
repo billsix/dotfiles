@@ -24,9 +24,12 @@ about it.
 The template speaks about SELinux in several places, which must end up agreeing:
 
 - **"Dockerfile contract":** no `z`/`Z`/`relabel` option on a `RUN --mount`, because
-  Docker rejects it and a plain mount passed on an enforcing host. The maintainer
-  reports a case where `z` was needed; the runClaudeInContainer task reproduces it
-  first.
+  Docker rejects it and a plain mount passed on an enforcing host. The first reason
+  stands, and Dockerfiles must keep building under Docker (William Emerison Six
+  <billsix@gmail.com>, 2026-12-22). The second is incomplete: the test files were
+  `container_file_t`, while runCrushInContainer's are `unlabeled_t`, and there the
+  maintainer needed `z`. The likely new rule is `--security-opt label=disable` on the
+  Makefile's `build` line.
 - **The Makefile mounts:** "Every bind mount uses `:Z`".
 - **"Gate targets that mount the repo must carry its SELinux treatment":** where
   `--security-opt label=disable` goes.
