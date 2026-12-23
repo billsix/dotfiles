@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (branch `naming-and-scope-2026-12-23`)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -79,7 +79,11 @@ helpers and why it would skip each.
   type-check or build, tests), and record the result.
 - [ ] Write the done-record: what changed, what was left alone and why, per language.
 
-## Open questions
+## Decisions (2026-12-23)
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-23, with open questions
+left to the agent's discretion. The agent decided:
+
+1. **In scope:** `bin/` (eight files, four of them without a `.sh` name). **Out:**
+   `tools/format-markdown.sh` and `tools/install-mdformat.sh`, which are copies of the
+   fleet's shared scripts, and Emacs Lisp.
