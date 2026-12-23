@@ -28,8 +28,11 @@ The template speaks about SELinux in several places, which must end up agreeing:
   stands, and Dockerfiles must keep building under Docker (William Emerison Six
   <billsix@gmail.com>, 2026-12-22). The second is incomplete: the test files were
   `container_file_t`, while runCrushInContainer's are `unlabeled_t`, and there the
-  maintainer needed `z`. The likely new rule is `--security-opt label=disable` on the
-  Makefile's `build` line.
+  maintainer needed `z`. The new rule (William Emerison Six <billsix@gmail.com>,
+  2026-12-23): never a literal `z`, but `${BIND_OPTS}` at the end of each bind mount's
+  `target=`, set to `,z` by the Makefile for podman only. Text and pitfalls:
+  github.com/billsix/runClaudeInContainer
+  `tasks/reference/build-time-bind-mounts-for-install-scripts.md`, "SELinux".
 - **The Makefile mounts:** "Every bind mount uses `:Z`".
 - **"Gate targets that mount the repo must carry its SELinux treatment":** where
   `--security-opt label=disable` goes.
